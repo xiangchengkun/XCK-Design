@@ -3,6 +3,8 @@
    Dark · Lime Accent · Atmospheric · Editorial
    ============================================ */
 
+@import url('./responsive.css');
+
 :root {
   /* — Background layers — */
   --bg-0: #0A0A0A;

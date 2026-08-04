@@ -357,7 +357,10 @@ export default function Hero() {
               alt={lightbox.label}
               className="hero__lightbox-img"
               style={{
-                transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`,
+                width: zoom === 1 ? undefined : `${zoom * 100}%`,
+                maxWidth: zoom === 1 ? undefined : 'none',
+                maxHeight: zoom === 1 ? undefined : 'none',
+                transform: `translate(${pan.x}px, ${pan.y}px)`,
                 cursor: zoom > 1 ? (panRef.current.isPanning ? 'grabbing' : 'grab') : 'zoom-in'
               }}
               draggable={false}

@@ -124,3 +124,122 @@
 .navbar__cta:hover svg {
   transform: translate(2px, -2px);
 }
+
+/* — Mobile hamburger button (hidden on desktop) — */
+.navbar__hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  padding: 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition: all var(--dur) var(--ease);
+  margin-left: auto;
+}
+
+.navbar__hamburger span {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: var(--text-1);
+  border-radius: 2px;
+  transition: all 0.3s var(--ease);
+  transform-origin: center;
+}
+
+.navbar__hamburger--active span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.navbar__hamburger--active span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.navbar__hamburger--active span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* — Mobile dropdown menu — */
+.navbar__mobile-menu {
+  display: none;
+  flex-direction: column;
+  gap: 0;
+  padding: 0 var(--gutter);
+  max-height: 0;
+  overflow: hidden;
+  background: rgba(10, 10, 10, 0.98);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  transition: max-height 0.4s var(--ease), padding 0.4s var(--ease);
+}
+
+.navbar__mobile-menu--open {
+  max-height: 500px;
+  padding: 16px var(--gutter) 24px;
+}
+
+.navbar__mobile-link {
+  display: block;
+  padding: 14px 0;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-2);
+  border-bottom: 1px solid var(--border);
+  transition: color var(--dur) var(--ease), padding-left var(--dur) var(--ease);
+}
+
+.navbar__mobile-link:hover,
+.navbar__mobile-link:active {
+  color: var(--accent);
+  padding-left: 8px;
+}
+
+.navbar__mobile-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 14px 28px;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #000;
+  background: var(--accent);
+  border-radius: 100px;
+  transition: all var(--dur) var(--ease);
+}
+
+.navbar__mobile-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(var(--accent-rgb), 0.3);
+}
+
+/* — Mobile overlay — */
+.navbar__mobile-overlay {
+  position: fixed;
+  inset: 0;
+  top: 72px;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: -1;
+  animation: mobileOverlayFade 0.3s var(--ease);
+}
+
+@keyframes mobileOverlayFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 768px) {
+  .navbar__mobile-menu {
+    display: flex;
+  }
+}
