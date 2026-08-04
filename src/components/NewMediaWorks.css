@@ -337,10 +337,11 @@
 }
 
 .nm-lightbox-img {
-  max-width: calc(100vw - 48px);
-  max-height: calc(100vh - 140px);
+  max-width: 90vw;
+  max-height: 85vh;
   border-radius: 4px;
   object-fit: contain;
+  image-rendering: auto;
   transition: transform 0.15s ease-out;
   user-select: none;
   -webkit-user-drag: none;
