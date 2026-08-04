@@ -1,0 +1,329 @@
+.about {
+  background: var(--bg-0);
+  border-top: 1px solid var(--border);
+  overflow: hidden;
+}
+
+/* Ambient glow */
+.about__glow {
+  position: absolute;
+  top: 20%;
+  right: -10%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(var(--accent-rgb), 0.04) 0%, transparent 70%);
+  filter: blur(100px);
+  pointer-events: none;
+}
+
+.about__head {
+  margin-bottom: 80px;
+  position: relative;
+  z-index: 1;
+}
+
+/* — Body: asymmetric two-column — */
+.about__body {
+  display: grid;
+  grid-template-columns: 40% 1fr;
+  gap: 64px;
+  align-items: start;
+  position: relative;
+  z-index: 1;
+}
+
+/* — Portrait — */
+.about__portrait {
+  position: relative;
+  height: 510px;
+}
+
+.about__portrait-frame {
+  position: relative;
+  width: 439px;
+  height: 540px;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--bg-2);
+}
+
+.about__portrait-frame img {
+  width: 440px;
+  height: 540px;
+  object-fit: cover;
+  filter: grayscale(0.15) contrast(1.05);
+  transition: filter 0.6s var(--ease);
+}
+
+.about__portrait-frame:hover img {
+  filter: grayscale(0) contrast(1.1);
+}
+
+.about__portrait-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 50%, rgba(10, 10, 10, 0.4) 100%);
+  pointer-events: none;
+}
+
+.about__portrait-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  padding: 10px 18px;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-2);
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+}
+
+.about__portrait-tag-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--accent);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+
+/* — Info — */
+.about__intro {
+  margin-bottom: 40px;
+}
+
+.about__intro p {
+  font-size: 1.05rem;
+  color: var(--text-2);
+  line-height: 1.9;
+  margin-bottom: 20px;
+}
+
+.about__intro p:last-child {
+  margin-bottom: 0;
+}
+
+.about__highlight {
+  color: var(--accent);
+  font-weight: 600;
+  margin: 0 4px;
+}
+
+/* — Stats — */
+.about__stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  padding: 32px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 40px;
+}
+
+.about__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0 20px;
+  border-left: 1px solid var(--border);
+}
+
+.about__stat:first-child {
+  border-left: none;
+  padding-left: 0;
+}
+
+.about__stat-value {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #c8ff00;
+  line-height: 1;
+}
+
+.about__stat-label {
+  font-size: 0.82rem;
+  color: var(--text-3);
+}
+
+/* — Contacts — */
+.about__contacts {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.about__contact-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+  transition: all var(--dur) var(--ease);
+}
+
+.about__contact-item:hover {
+  padding-left: 8px;
+}
+
+.about__contact-label {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: var(--text-3);
+}
+
+.about__contact-value {
+  font-size: 0.95rem;
+  color: var(--text-1);
+  font-weight: 500;
+  transition: color var(--dur) var(--ease);
+}
+
+a.about__contact-value:hover {
+  color: var(--accent);
+}
+
+/* — Timeline — */
+.about__timeline-wrap {
+  margin-top: 100px;
+  position: relative;
+  z-index: 1;
+}
+
+.about__timeline-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 60px;
+}
+
+.about__timeline-title {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--text-1);
+}
+
+/* Horizontal timeline */
+.about__timeline {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  position: relative;
+  padding-top: 8px;
+}
+
+/* Horizontal connecting line */
+.about__timeline::before {
+  content: '';
+  position: absolute;
+  top: 18px;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    var(--border-strong) 15%,
+    var(--border-strong) 85%,
+    transparent 100%
+  );
+}
+
+.about__timeline-item {
+  display: block;
+  text-align: left;
+  padding: 0 24px;
+  position: relative;
+}
+
+/* Star marker */
+.about__timeline-marker {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-0);
+  position: relative;
+  z-index: 1;
+  margin-bottom: 32px;
+  transition: all var(--dur) var(--ease);
+}
+
+.about__timeline-star {
+  font-size: 1.4rem;
+  color: var(--accent);
+  text-shadow: 0 0 12px rgba(var(--accent-rgb), 0.6);
+  transition: all var(--dur) var(--ease);
+}
+
+.about__timeline-item:hover .about__timeline-star {
+  text-shadow: 0 0 20px rgba(var(--accent-rgb), 0.9);
+  transform: scale(1.15);
+}
+
+/* Content */
+.about__timeline-content {
+  display: block;
+  line-height: 38px;
+}
+
+/* 3rd timeline item: column layout */
+.about__timeline-item:nth-child(3) .about__timeline-content {
+  flex-direction: column;
+}
+
+.about__timeline-period {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--accent);
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+  padding: 5px 14px;
+  border: 1px solid var(--border-accent);
+  border-radius: 100px;
+  background: var(--accent-dim);
+}
+
+.about__timeline-role {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #c8ff00;
+  margin-top: 4px;
+}
+
+.about__timeline-company {
+  font-size: 0.92rem;
+  color: var(--text-2);
+  margin-top: 4px;
+}
+
+.about__timeline-desc {
+  font-size: 0.88rem;
+  color: var(--text-3);
+  line-height: 1.7;
+  margin-top: 12px;
+  max-width: 320px;
+  white-space: pre-line;
+}
+
+/* 第一个时间线描述底部间距 */
+.about__timeline-item:nth-child(1) .about__timeline-desc {
+  margin-bottom: 12px;
+}

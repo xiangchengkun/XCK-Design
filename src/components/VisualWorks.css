@@ -1,0 +1,330 @@
+.visual-works {
+  background: var(--bg-1);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+  padding: 140px 0;
+}
+
+/* Ambient glows */
+.visual-works__glow {
+  position: absolute;
+  pointer-events: none;
+  filter: blur(120px);
+}
+
+.visual-works__glow--1 {
+  top: 5%;
+  right: -8%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(var(--accent-rgb), 0.04) 0%, transparent 70%);
+}
+
+.visual-works__glow--2 {
+  bottom: 10%;
+  left: -5%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(var(--accent-rgb), 0.02) 0%, transparent 70%);
+}
+
+/* Head */
+.visual-works__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 60px;
+  margin-bottom: 50px;
+  position: relative;
+  z-index: 1;
+}
+
+.visual-works__head .section-desc {
+  margin-top: 0;
+  margin-bottom: 8px;
+}
+
+/* Grid: 3-column, large card spans 2 cols × 2 rows */
+.visual-works__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  position: relative;
+  z-index: 1;
+  align-items: start;
+}
+
+.vw-card--large {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+/* Card */
+.vw-card {
+  position: relative;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  transition: all 0.5s var(--ease);
+  display: flex;
+  flex-direction: column;
+}
+
+.vw-card:hover {
+  border-color: var(--border-accent);
+  transform: translateY(-4px);
+}
+
+.vw-card--large .vw-card__image-wrap {
+  aspect-ratio: auto;
+}
+
+.vw-card--large .vw-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 第一张卡片内容区域 */
+.vw-card:nth-child(1) .vw-card__body {
+  height: 230px;
+}
+
+/* 第三张卡片（海报与宣传物料）高度及图片高度 */
+.vw-card:nth-child(3) {
+  height: 920px;
+}
+
+.vw-card:nth-child(3) .vw-card__image-wrap {
+  aspect-ratio: auto;
+  height: 570px;
+}
+
+.vw-card:nth-child(3) .vw-card__image {
+  height: 570px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.vw-card:nth-child(3) .vw-card__body {
+  height: 205px;
+}
+
+/* 第七张卡片内容区域颜色 */
+.vw-card:nth-child(7) .vw-card__body {
+  color: rgb(200, 255, 0);
+}
+
+.vw-card--medium .vw-card__image-wrap {
+  aspect-ratio: 16 / 10;
+}
+
+/* Image */
+.vw-card__image-wrap {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-3);
+}
+
+.vw-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--ease);
+}
+
+.vw-card:hover .vw-card__image {
+  transform: scale(1.05);
+}
+
+.vw-card__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 50%, rgba(10, 10, 10, 0.5) 100%);
+  pointer-events: none;
+}
+
+/* Category badge */
+.vw-card__category {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  padding: 6px 14px;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #000;
+  background: var(--accent);
+  border-radius: 100px;
+}
+
+/* Body */
+.vw-card__body {
+  padding: 28px;
+}
+
+.vw-card__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.vw-card__title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: rgb(200, 255, 0);
+}
+
+.vw-card--large .vw-card__title {
+  font-size: 1.6rem;
+}
+
+.vw-card__year {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+
+.vw-card__desc {
+  font-size: 0.92rem;
+  color: var(--text-2);
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+/* Tags */
+.vw-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.vw-card__tag {
+  padding: 5px 12px;
+  font-size: 0.75rem;
+  color: var(--text-2);
+  background: var(--bg-3);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  transition: all var(--dur) var(--ease);
+}
+
+.vw-card:hover .vw-card__tag {
+  border-color: var(--border-strong);
+  color: var(--text-1);
+}
+
+/* — Lightbox Modal — */
+.vw-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  background: rgba(0, 0, 0, 0.95);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  animation: vwLightboxFade 0.4s var(--ease);
+}
+
+@keyframes vwLightboxFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.vw-lightbox-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 32px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+  z-index: 2;
+}
+
+.vw-lightbox-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.vw-lightbox-btn {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-2);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  transition: all var(--dur) var(--ease);
+  background: transparent;
+  cursor: pointer;
+}
+
+.vw-lightbox-btn:hover {
+  color: #000;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.vw-lightbox-close:hover {
+  transform: rotate(90deg);
+}
+
+.vw-lightbox-zoom-level {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-2);
+  min-width: 48px;
+  text-align: center;
+}
+
+.vw-lightbox-label {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  color: var(--accent);
+}
+
+.vw-lightbox-stage {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+  padding: 24px;
+}
+
+.vw-lightbox-img {
+  max-width: calc(100vw - 48px);
+  max-height: calc(100vh - 140px);
+  border-radius: 4px;
+  object-fit: contain;
+  transition: transform 0.15s ease-out;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.vw-lightbox-hint {
+  padding: 12px 32px;
+  text-align: center;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--text-3);
+  border-top: 1px solid var(--border);
+  flex-shrink: 0;
+  z-index: 2;
+}
