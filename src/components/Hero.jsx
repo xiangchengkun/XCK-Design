@@ -24,6 +24,8 @@ const galleryItems = [
 
 export default function Hero() {
   const trackRef = useRef(null)
+  const videoRef = useRef(null)
+  const [videoError, setVideoError] = useState(false)
   const [lightbox, setLightbox] = useState(null) // { img, label } | null
   const stateRef = useRef({
     offset: 0,        // current translateX in px
@@ -36,6 +38,54 @@ export default function Hero() {
     resumeTimer: null,
     speed: 0.5        // px per frame for auto-scroll
   })
+
+  // Video autoplay handling — WeChat and mobile browsers need extra help
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video) return
+
+    let playAttempted = false
+
+    const tryPlay = () => {
+      if (playAttempted) return
+      playAttempted = true
+      const playPromise = video.play()
+      if (playPromise !== undefined) {
+        playPromise.catch(() => {
+          // Autoplay blocked or failed — fall back to poster image
+          setVideoError(true)
+        })
+      }
+    }
+
+    // Try to play as soon as metadata is loaded
+    const onLoadedData = () => tryPlay()
+    const onError = () => setVideoError(true)
+
+    video.addEventListener('loadeddata', onLoadedData)
+    video.addEventListener('error', onError)
+
+    // Some browsers (especially WeChat) need a user interaction
+    const onFirstInteraction = () => {
+      if (video.paused && !videoError) {
+        video.play().catch(() => setVideoError(true))
+      }
+      document.removeEventListener('touchstart', onFirstInteraction)
+      document.removeEventListener('click', onFirstInteraction)
+    }
+    document.addEventListener('touchstart', onFirstInteraction, { once: true })
+    document.addEventListener('click', onFirstInteraction, { once: true })
+
+    // Attempt immediate play
+    tryPlay()
+
+    return () => {
+      video.removeEventListener('loadeddata', onLoadedData)
+      video.removeEventListener('error', onError)
+      document.removeEventListener('touchstart', onFirstInteraction)
+      document.removeEventListener('click', onFirstInteraction)
+    }
+  }, [videoError])
 
   // Auto-scroll loop
   const autoScroll = useCallback(() => {
@@ -238,15 +288,25 @@ export default function Hero() {
     <section id="hero" className="hero">
       {/* Background */}
       <div className="hero__bg">
-        <video
-          src="/images/hero-bg-video.mp4"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          className="hero__bg-video"
+        <img
+          src="/images/hero-bg-new.webp"
+          alt=""
+          className="hero__bg-img"
+          style={{ display: videoError ? 'block' : 'none' }}
         />
+        {!videoError && (
+          <video
+            ref={videoRef}
+            src="/images/hero-bg-video.mp4"
+            poster="/images/hero-bg-new.webp"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            className="hero__bg-video"
+          />
+        )}
         <div className="hero__overlay" />
       </div>
 
