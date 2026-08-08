@@ -25,7 +25,7 @@ const works = [
   {
     id: 3,
     category: 'Visual Creative',
-    title: '海报与宣传物料',
+    title: 'AI白底图提取',
     desc: '设计各类活动海报、展会宣传物料、产品详情页等视觉创意内容，结合品牌调性输出高质量视觉作品。',
     image: '/images/visual-3-new.webp',
     tags: ['Photoshop', 'Illustrator', '视觉创意'],
