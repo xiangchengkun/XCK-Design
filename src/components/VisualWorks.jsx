@@ -341,6 +341,16 @@ const works = [
     tags: ['宣传海报', '平面设计', '视觉创意'],
     year: '2022 — 2025',
     size: 'medium'
+  },
+  {
+    id: 35,
+    category: 'Brand Design',
+    title: 'IP形象延展设计',
+    desc: '从品牌IP形象出发，延展设计全套视觉识别系统，包括色彩规范、动态视觉、包装应用、空间设计及周边衍生品等全链路品牌触点。',
+    image: '/images/visual-ip-design.png',
+    tags: ['IP设计', '品牌形象', '延展设计', '视觉系统'],
+    year: '2024 — 2025',
+    size: 'medium'
   }
 ]
 
