@@ -47,7 +47,7 @@ const works = [
     category: 'AI Creative',
     title: 'AI换脸',
     desc: '基于AI技术实现人物面部精准替换与融合，探索AI在视觉创意与内容生成领域的更多可能性。',
-    image: '/images/visual-5-new.webp',
+    image: '/images/visual-5-new.jpg',
     tags: ['AI', '换脸', '创意'],
     year: '2024 — 2025',
     size: 'medium'
@@ -67,7 +67,7 @@ const works = [
     category: 'AI Creative',
     title: 'AI电商详情页（3C类目）',
     desc: '基于AI技术生成电商详情页完整视觉方案，覆盖3C类目产品的主图、详情描述、卖点展示等全链路视觉设计。',
-    image: '/images/visual-7-new.webp',
+    image: '/images/visual-7-new.jpg',
     tags: ['AI', '电商', '详情页', '3C'],
     year: '2024 — 2025',
     size: 'medium'
@@ -77,7 +77,7 @@ const works = [
     category: 'AI Creative',
     title: 'AI电商详情页（运动产品）',
     desc: '基于AI技术生成运动产品电商详情页完整视觉方案，覆盖主图、详情描述、卖点展示等全链路视觉设计。',
-    image: '/images/visual-8-new.webp',
+    image: '/images/visual-8-new.jpg',
     tags: ['AI', '电商', '详情页', '运动'],
     year: '2024 — 2025',
     size: 'medium'
@@ -87,7 +87,7 @@ const works = [
     category: 'AI Creative',
     title: 'AI电商详情页（家电）',
     desc: '基于AI技术生成家电产品电商详情页完整视觉方案，覆盖主图、详情描述、卖点展示等全链路视觉设计。',
-    image: '/images/visual-9-new.webp',
+    image: '/images/visual-9-new.jpg',
     tags: ['AI', '电商', '详情页', '家电'],
     year: '2024 — 2025',
     size: 'medium'
@@ -97,7 +97,7 @@ const works = [
     category: 'AI Creative',
     title: 'AI电商运营海报',
     desc: '基于AI技术生成电商运营海报，结合品牌调性与营销策略，输出高转化率的视觉内容。',
-    image: '/images/visual-10-new.webp',
+    image: '/images/visual-10-new.jpg',
     tags: ['AI', '电商', '海报', '运营'],
     year: '2024 — 2025',
     size: 'medium'
@@ -107,7 +107,7 @@ const works = [
     category: 'AI Creative',
     title: 'AI电商运营海报',
     desc: '基于AI技术生成电商运营海报，结合品牌调性与营销策略，输出高转化率的视觉内容。',
-    image: '/images/visual-11-new.webp',
+    image: '/images/visual-11-new.jpg',
     tags: ['AI', '电商', '海报', '运营'],
     year: '2024 — 2025',
     size: 'medium'
@@ -117,7 +117,7 @@ const works = [
     category: 'AI Creative',
     title: 'AI电商运营海报',
     desc: '基于AI技术生成电商运营海报，结合品牌调性与营销策略，输出高转化率的视觉内容。',
-    image: '/images/visual-12-new.webp',
+    image: '/images/visual-12-new.jpg',
     tags: ['AI', '电商', '海报', '运营'],
     year: '2024 — 2025',
     size: 'medium'
@@ -347,7 +347,7 @@ const works = [
     category: 'Brand Design',
     title: 'IP形象延展设计',
     desc: '从品牌IP形象出发，延展设计全套视觉识别系统，包括色彩规范、动态视觉、包装应用、空间设计及周边衍生品等全链路品牌触点。',
-    image: '/images/visual-ip-design.png',
+    image: '/images/visual-ip-design.jpg',
     tags: ['IP设计', '品牌形象', '延展设计', '视觉系统'],
     year: '2024 — 2025',
     size: 'medium'
