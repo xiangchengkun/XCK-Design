@@ -347,7 +347,11 @@ const works = [
     category: 'Brand Design',
     title: 'IP形象延展设计',
     desc: '从品牌IP形象出发，延展设计全套视觉识别系统，包括色彩规范、动态视觉、包装应用、空间设计及周边衍生品等全链路品牌触点。',
+<<<<<<< HEAD
     image: '/images/visual-ip-design.jpg',
+=======
+    image: '/images/visual-ip-design.webp',
+>>>>>>> e82928a0c28ede6e93922d93445a73b7060790f3
     tags: ['IP设计', '品牌形象', '延展设计', '视觉系统'],
     year: '2024 — 2025',
     size: 'medium'
